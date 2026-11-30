@@ -19,6 +19,27 @@ public class LoandetailEntity {
     private LocalDate actualReturnDate;
     @Column(name="ReturnCondition")
     private String returnCondition;
+    @Column(name ="fine")
+    private Integer fine;
+    @ManyToOne
+    @JoinColumn(name="ReturnedBy")
+    private EmployeeEntity returnedBy;
+
+    public EmployeeEntity getReturnedBy() {
+        return returnedBy;
+    }
+
+    public void setReturnedBy(EmployeeEntity returnedBy) {
+        this.returnedBy = returnedBy;
+    }
+
+    public Integer getFine() {
+        return fine;
+    }
+
+    public void setFine(Integer fine) {
+        this.fine = fine;
+    }
 
     public BookEntity getBook() {
         return book;

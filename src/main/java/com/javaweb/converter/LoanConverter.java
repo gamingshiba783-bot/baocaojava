@@ -5,6 +5,7 @@ import com.javaweb.model.LoanDTO;
 import com.javaweb.repository.LoanRepository;
 import com.javaweb.repository.ReaderRepository;
 import com.javaweb.repository.entity.BookEntity;
+import com.javaweb.repository.entity.EmployeeEntity;
 import com.javaweb.repository.entity.LoanEntity;
 import com.javaweb.repository.entity.ReaderEntity;
 import org.modelmapper.ModelMapper;
@@ -34,6 +35,10 @@ public class LoanConverter {
         if( loanEntity.getDuedate() != null && loanEntity.getDuedate().isBefore(java.time.LocalDate.now())) {
             st= Loanstatus.OVERDUE;
         }
+        if (loanEntity.getEmployee() != null) {
+            loanDTO.setStaffname(loanEntity.getEmployee().getFullname());
+            loanDTO.setStaffid(loanEntity.getEmployee().getId());
+        }
         loanDTO.setStatus(st.getCode());
         loanDTO.setStatuscode(st.getCode());
         loanDTO.setStatusname(st.getStatusname());
@@ -49,6 +54,11 @@ public class LoanConverter {
         ReaderEntity reader = new ReaderEntity();
         reader.setId(loanDTO.getReaderid());
         loan.setReader(reader);
+        if (loanDTO.getStaffid() != null) {
+            EmployeeEntity emp = new EmployeeEntity();
+            emp.setId(loanDTO.getStaffid());
+            loan.setEmployee(emp);
+        }
         return loan;
     }
     public LoanEntity updateloan(LoanDTO loanDTO) {
@@ -59,6 +69,11 @@ public class LoanConverter {
         ReaderEntity reader = new ReaderEntity();
         reader.setId(loanDTO.getReaderid());
         loan.setReader(reader);
+        if (loanDTO.getStaffid() != null) {
+            EmployeeEntity emp = new EmployeeEntity();
+            emp.setId(loanDTO.getStaffid());
+            loan.setEmployee(emp);
+        }
         return loan;
     }
 }

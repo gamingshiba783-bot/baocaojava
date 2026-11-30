@@ -12,6 +12,25 @@ public class LoanDTO {
 	private String statusname;
 	private Integer statuscode;
 	private String readers;
+	private Long staffid;
+	private String staffname;
+
+	public String getStaffname() {
+		return staffname;
+	}
+
+	public void setStaffname(String staffname) {
+		this.staffname = staffname;
+	}
+
+	public Long getStaffid() {
+		return staffid;
+	}
+
+	public void setStaffid(Long staffid) {
+		this.staffid = staffid;
+	}
+
 	public String getReaders() {
 		return readers;
 	}
@@ -65,5 +84,4 @@ public class LoanDTO {
 	public void setStatus(Integer status) {
 		this.status = status;
 	}
-	
 }

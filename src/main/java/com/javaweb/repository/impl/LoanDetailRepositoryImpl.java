@@ -33,6 +33,13 @@ public class LoanDetailRepositoryImpl implements LoanDetailRepositoryCustom {
                 if(field.getType().getName().equals(String.class)){
                     where.append(" AND loan."+fieldName+" LIKE '%"+value+"%' ");
                 }
+                if (fieldName.equals("loanid")) {
+                    where.append(" AND loan.LoanID = " + value);
+                }
+                else if (field.getType().getName().equals(Long.class)
+                        || field.getType().getName().equals(Integer.class)) {
+                    where.append(" AND loan." + fieldName + " = " + value);
+                }
 
             }
         }catch(Exception e){

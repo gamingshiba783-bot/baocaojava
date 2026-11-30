@@ -18,13 +18,22 @@ public class LoanEntity {
 	private LocalDate duedate;
 	@Column(name ="Status")
 	private Integer status;
-
 	@ManyToOne
 	@JoinColumn(name = "Readerid")
 	private ReaderEntity reader;
-
 	@OneToMany(mappedBy = "loan", cascade = CascadeType.REMOVE)
 	private List<LoandetailEntity> loandetailEntities = new ArrayList<>();
+	@ManyToOne
+	@JoinColumn(name="EmployeeID")
+	private EmployeeEntity employee;
+
+	public EmployeeEntity getEmployee() {
+		return employee;
+	}
+
+	public void setEmployee(EmployeeEntity employee) {
+		this.employee = employee;
+	}
 
 	public List<LoandetailEntity> getLoandetailEntities() {
 		return loandetailEntities;

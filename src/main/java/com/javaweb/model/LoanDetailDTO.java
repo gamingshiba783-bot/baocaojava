@@ -13,6 +13,31 @@ public class LoanDetailDTO {
     private Long bookid;
     private Integer returncode;
     private String returnname;
+    private Integer fine;
+    private Long staffid;
+    private String staffname;
+
+    public String getStaffname() {
+        return staffname;
+    }
+
+    public void setStaffname(String staffname) {
+        this.staffname = staffname;
+    }
+
+    public Long getStaffid() {
+        return staffid;
+    }
+    public void setStaffid(Long staffid) {
+        this.staffid = staffid;
+    }
+    public Integer getFine() {
+        return fine;
+    }
+
+    public void setFine(Integer fine) {
+        this.fine = fine;
+    }
 
     public Integer getReturncode() {
         return returncode;
@@ -85,4 +110,5 @@ public class LoanDetailDTO {
     public void setReturnCondition(String returnCondition) {
         this.returnCondition = returnCondition;
     }
+
 }

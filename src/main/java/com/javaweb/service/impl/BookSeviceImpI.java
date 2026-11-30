@@ -22,8 +22,10 @@ import com.javaweb.model.BookDTO;
 import com.javaweb.repository.BookRepository;
 import com.javaweb.repository.entity.BookEntity;
 import com.javaweb.service.Booksevice;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@Transactional
 public class BookSeviceImpI implements Booksevice{
 	@Autowired
 	private BookRepository bookRepository;
@@ -57,10 +59,7 @@ public class BookSeviceImpI implements Booksevice{
 		}
 		return result;
 	}
-
-	@Override
-	public void insertBook(BookDTO bookDTO) {
-		BookEntity bookEntity = new BookEntity();
+	private void dataBook(BookEntity bookEntity,BookDTO bookDTO) {
 		bookEntity.setBookname(bookDTO.getBookname());
 		bookEntity.setBooktitle(bookDTO.getBooktitle());
 		bookEntity.setPublishyear(bookDTO.getPublishyear());
@@ -81,32 +80,21 @@ public class BookSeviceImpI implements Booksevice{
 		Long categoryId = Long.valueOf(bookDTO.getCategory());
 		categoryRepository.findById(categoryId).ifPresent(e -> bookEntity.getCategorys().add(e));
 		bookRepository.save(bookEntity);
-		System.out.print("đã cập nhật");
 	}
 	@Override
 	public void updateBook(Long id, BookDTO bookDTO) {
-		BookEntity bookEntity = bookRepository.findById(id).get();
-		bookEntity.setBookname(bookDTO.getBookname());
-		bookEntity.setBooktitle(bookDTO.getBooktitle());
-		bookEntity.setPublishyear(bookDTO.getPublishyear());
-		PublisherEntity publisherEntity = new PublisherEntity();
-		publisherEntity.setId(bookDTO.getPublisherid());
-		bookEntity.setPublisher(publisherEntity);
-		bookEntity.getAuthors().clear();
-		if (bookDTO.getAuthor() != null && !bookDTO.getAuthor().isEmpty()) {
-			authorRepository.findById(Long.valueOf(bookDTO.getAuthor()))
-					.ifPresent(author -> {
-						BookAuthorEntity ba = new BookAuthorEntity();
-						ba.setBook(bookEntity);
-						ba.setAuthor(author);
-						ba.setRole(bookDTO.getRole());
-						bookAuthorRepository.save(ba);
-					});
-		}
-		bookEntity.getCategorys().clear();
-		Long categoryId = Long.valueOf(bookDTO.getCategory());
-		categoryRepository.findById(categoryId).ifPresent(e -> bookEntity.getCategorys().add(e));
-		bookRepository.save(bookEntity);
+		BookEntity book = bookRepository.findById(id).get();
+		bookAuthorRepository.deleteAll(book.getAuthors());
+		book.getAuthors().clear();
+		book.getCategorys().clear();
+		dataBook(book, bookDTO);
+	}
+
+	@Override
+	public Long insertBook(BookDTO bookDTO) {
+		BookEntity bookEntity = new BookEntity();
+		dataBook(bookEntity,bookDTO);
+		return bookEntity.getId();
 	}
 
 	@Override
